@@ -2,8 +2,9 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Ferramenta;
 use Illuminate\Http\Request;
-use App\Http\Request\FerramentaRequest;
+use App\Http\Requests\FerramentaRequest;
 use Illuminate\Support\Facades\Storage;
 
 class FerramentaController extends Controller
@@ -16,10 +17,10 @@ class FerramentaController extends Controller
 
     public function create()
     {
-        return view('feramentas.create');
+        return view('ferramentas.create');
     }
 
-    public function store(Request $request)
+    public function store(FerramentaRequest $request)
     {
         $dados = $request->validated();
 
@@ -30,20 +31,20 @@ class FerramentaController extends Controller
         Ferramenta::create($dados);
 
         return redirect()->route('ferramentas.index')
-            ->with('sucess', 'Ferramenta cadastrada com sucesso!');
+            ->with('success', 'Ferramenta cadastrada com sucesso!');
     }
 
-    public function show(string $id)
+    public function show(Ferramenta $ferramenta)
     {
         return view('ferramentas.show', compact('ferramenta'));
     }
 
-    public function edit(string $id)
+    public function edit(Ferramenta $ferramenta)
     {
-        return view('ferramentas.edit', compact('feramenta'));
+        return view('ferramentas.edit', compact('ferramenta'));
     }
 
-    public function update(Request $request, string $id)
+    public function update(FerramentaRequest $request, Ferramenta $ferramenta)
     {
         $dados = $request->validated();
 
@@ -62,10 +63,10 @@ class FerramentaController extends Controller
             ->with('success', 'Ferramenta atualizada com sucesso!');     
     }
 
-    public function destroy(string $id)
+    public function destroy(Ferramenta $ferramenta)
     {
-        if ($feramenta->imagem) {
-            Storage::disk('public')->delete($ferramena->imagem);
+        if ($ferramenta->imagem) {
+            Storage::disk('public')->delete($ferramenta->imagem);
         }
 
         $ferramenta->delete();
