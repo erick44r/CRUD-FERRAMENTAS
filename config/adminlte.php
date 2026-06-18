@@ -62,13 +62,12 @@ return [
     | https://github.com/jeroennoten/Laravel-AdminLTE/wiki/Basic-Configuration
     |
     */
-
-    'logo' => '<b>Admin</b>LTE',
-    'logo_img' => 'vendor/adminlte/dist/img/AdminLTELogo.png',
-    'logo_img_class' => 'brand-image img-circle elevation-3',
-    'logo_img_xl' => null,
-    'logo_img_xl_class' => 'brand-image-xs',
-    'logo_img_alt' => 'Admin Logo',
+        'logo' => '<b>⚙️ Ferramentas </b>',
+        'logo_img' => '',
+        'logo_img_alt' => 'Logo',
+        'logo_img_class' => 'brand-image',
+        'logo_img_xl' => null,
+        'logo_img_xl_class' => 'brand-image-xs',
 
     /*
     |--------------------------------------------------------------------------
@@ -299,24 +298,24 @@ return [
     */
 
     'menu' => [
-        // Navbar items:
-        [
-            'text' =>'Ferramentas',
-            'url'=>'ferramentas',
-            'icon'=>'fas fa-wrench',
-        ],
-
-        [
-            'text'=>'Sair',
-            'url'=>'logout',
-            'icon'=>'fas fa-sign-out-alt',
-            'method'=>'post',
-            'csrf'=> true,
-        ],
-
-
-
+    [
+        'text' => 'Ferramentas',
+        'url'  => 'ferramentas',
+        'icon' => 'fas fa-wrench',
     ],
+    [
+        'text' => 'Nova Ferramenta',
+        'url'  => 'ferramentas/create',
+        'icon' => 'fas fa-plus',
+    ],
+    [
+        'text'   => 'Sair',
+        'url'    => 'logout',
+        'icon'   => 'fas fa-sign-out-alt',
+        'method' => 'post',
+        'csrf'   => true,
+    ],
+],
 
     /*
     |--------------------------------------------------------------------------

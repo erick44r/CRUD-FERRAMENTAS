@@ -11,9 +11,20 @@ class FerramentaController extends Controller
 {
     public function index()
     {
-        $ferramentas = Ferramenta::latest()->paginate(10);
+        $ferramentas = Ferramenta::paginate(10);
         return view('ferramentas.index', compact('ferramentas'));
-    }
+
+    $busca = request('busca');
+
+    $ferramentas = Ferramenta::when($busca, function ($query) use ($busca) {
+        $query->where('nome', 'like', "%{$busca}%")
+              ->orWhere('marca', 'like', "%{$busca}%")
+              ->orWhere('categoria', 'like', "%{$busca}%");
+    })->latest()->get();
+
+    return view('ferramentas.index', compact('ferramentas'));
+}
+
 
     public function create()
     {
@@ -60,7 +71,7 @@ class FerramentaController extends Controller
         $ferramenta->update($dados);
 
         return redirect()->route('ferramentas.index')
-            ->with('success', 'Ferramenta atualizada com sucesso!');     
+            ->with('success', 'Ferramenta atualizada com sucesso!');
     }
 
     public function destroy(Ferramenta $ferramenta)
